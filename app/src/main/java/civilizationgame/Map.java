@@ -29,7 +29,7 @@ public class Map {
             
             for (int j = 0; j < length; j ++) {
 
-                str += map[i][j];
+                str += map[i][j].getTerrain() + " ";
 
             }
             str += "\n";

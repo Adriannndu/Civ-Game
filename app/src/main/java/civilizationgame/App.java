@@ -11,8 +11,10 @@ public class App {
     public static void main(String[] args) {
         //System.out.println(new App().getGreeting());
 
-        Tile tile = new Tile(Terrain.PLAINS);
-        System.out.println(tile.getTerrain());
+        //Tile tile = new Tile(Terrain.PLAINS);
+        
+        Map myMap = new Map(10, 5, 1);
+        System.out.println(myMap.showMap());
 
     }
 }
