@@ -13,7 +13,7 @@ public class App {
 
         //Tile tile = new Tile(Terrain.PLAINS);
         
-        Map myMap = new Map(10, 5, 1);
+        Map myMap = new Map(20, 15, 1);
         System.out.println(myMap.showMap());
 
     }
