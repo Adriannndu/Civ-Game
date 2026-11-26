@@ -9,6 +9,10 @@ public class App {
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        //System.out.println(new App().getGreeting());
+
+        Tile tile = new Tile(Terrain.PLAINS);
+        System.out.println(tile.getTerrain());
+
     }
 }
