@@ -3,6 +3,9 @@
  */
 package civilizationgame;
 
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
@@ -13,8 +16,18 @@ public class App {
 
         //Tile tile = new Tile(Terrain.PLAINS);
         
-        Map myMap = new Map(20, 15, 1);
+        Map myMap = new Map(20, 20, 1);
         System.out.println(myMap.showMap());
+
+        SwingUtilities.invokeLater(() -> {
+            MapPanel panel = new MapPanel(myMap, 32);
+
+            JFrame frame = new JFrame("Civilization Game");
+            frame.add(panel);
+            frame.pack();
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setVisible(true);
+        });
 
     }
 }

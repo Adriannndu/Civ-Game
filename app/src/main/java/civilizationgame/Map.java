@@ -39,6 +39,12 @@ public class Map {
 
     }
 
+
+    public Tile getTile(int x, int y) {
+        return map[y][x];
+    }
+
+
     private Random generateSeed(long seed) {
 
         Random rng = new Random(seed);
@@ -87,6 +93,7 @@ public class Map {
                     Terrain[] choose = {Terrain.DESERT, Terrain.PLAINS};
                     row[i] = new Tile(choose[rng.nextInt(2)]);
                 }
+                //Everything else will be plains
                 else {
                     row[i] = new Tile(Terrain.PLAINS);
                 }
@@ -113,9 +120,12 @@ public class Map {
         return seed;
     }
 
-    public int[] getDimensions() {
-        int[] a = {length, height};
-        return a;
+    public int getWidth() {
+        return length;
+    }
+
+    public int getHeight() {
+        return height;
     }
 
     
