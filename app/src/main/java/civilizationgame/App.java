@@ -34,10 +34,6 @@ public class App {
         gameState.addUnit(myUnit);
         gameState.addUnit(unit2);
 
-        System.out.println(myUnit.getPosition());
-        gameState.moveUnit(myUnit, -20, 10);
-        System.out.println(myUnit.getPosition());
-
         SwingUtilities.invokeLater(() -> {
             MapPanel panel = new MapPanel(myMap, 16, gameState);
 

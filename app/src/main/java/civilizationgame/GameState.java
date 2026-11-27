@@ -7,6 +7,7 @@ public class GameState {
     private ArrayList<Unit> units;
     private GameMap gameMap;
     private int turnNumber = 1;
+    private int selectedUnitIndex = 1;
 
     public GameState(GameMap gameMap) {
 
@@ -69,5 +70,23 @@ public class GameState {
         }
         
         turnNumber ++;
+    }
+    public Unit getSelectedUnit() {
+        if (units.size() > 0) {
+            return units.get(selectedUnitIndex);
+        }
+        else{
+            return null;
+        }
+    }
+
+    public void selectNextUnit() {
+        if (units.size() > 0) {
+
+            selectedUnitIndex = (selectedUnitIndex + 1) % units.size();
+        }
+        else{
+            return;
+        }
     }
 }

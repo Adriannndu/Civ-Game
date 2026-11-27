@@ -41,6 +41,7 @@ public class MapPanel extends JPanel {
         this.gameState = gameState;
 
         setPreferredSize(new Dimension(panelWidth, panelHeight));
+        
         setUpKeys();
     }
 
@@ -95,6 +96,16 @@ public class MapPanel extends JPanel {
             }
 
             g.fillOval(px, py, diameter, diameter);
+
+            //This one checks to make sure they are the same objects
+            if (gameState.getSelectedUnit() == unit) {
+
+                //Same unit, add another outline
+
+                g.setColor(Color.CYAN);
+                g.drawOval(px, py, diameter, diameter);
+
+            }
         }
     }
 
@@ -119,6 +130,10 @@ public class MapPanel extends JPanel {
         //TURNS
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "enter");
 
+        //NEXT UNIT
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_N, 0), "nextUnit");
+
+
         //Adds movement
         ActionMap actionMap = getActionMap();
         actionMap.put("moveUp", makeMoveAction(0, -1));
@@ -128,8 +143,10 @@ public class MapPanel extends JPanel {
 
         actionMap.put("enter", makeNextTurn());
 
+        actionMap.put("nextUnit", makeCycleUnit());
 
     }
+
 
     //For movement
     private AbstractAction makeMoveAction(int dx, int dy) {
@@ -137,7 +154,9 @@ public class MapPanel extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
 
-                gameState.moveUnit(gameState.getUnits().get(0), dx, dy);
+                //gameState.moveUnit(gameState.getUnits().get(0), dx, dy);
+                
+                gameState.moveUnit(gameState.getSelectedUnit(), dx, dy);
                 repaint();
 
             }
@@ -153,6 +172,19 @@ public class MapPanel extends JPanel {
             public void actionPerformed(ActionEvent e){
 
                 gameState.endTurn();
+                repaint();
+
+            }
+        };
+    }
+
+    private AbstractAction makeCycleUnit() {
+
+        return new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+
+                gameState.selectNextUnit();
                 repaint();
 
             }
