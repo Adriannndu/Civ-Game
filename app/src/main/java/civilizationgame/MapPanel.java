@@ -1,6 +1,10 @@
 package civilizationgame;
 
+import javax.swing.InputMap;
+import javax.swing.JComponent;
 import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+
 import java.awt.Dimension;
 
 import java.awt.Graphics;
@@ -8,6 +12,14 @@ import java.awt.Color;
 
 import java.util.ArrayList;
 import java.util.List;
+
+
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
+import javax.swing.JComponent;
+import javax.swing.KeyStroke;
+import java.awt.event.KeyEvent;
+import java.awt.event.ActionEvent;
 
 public class MapPanel extends JPanel {
     private final GameMap gameMap;
@@ -29,35 +41,36 @@ public class MapPanel extends JPanel {
         this.gameState = gameState;
 
         setPreferredSize(new Dimension(panelWidth, panelHeight));
+        setUpKeys();
     }
 
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
 
-            //draws the MAP
-            for (int i = 0; i < height; i ++) {
+        //draws the MAP
+        for (int i = 0; i < height; i ++) {
 
-                for (int j = 0; j < width; j ++) {
+            for (int j = 0; j < width; j ++) {
 
-                    int px = j * tileSize;
-                    int py = i * tileSize;
+                int px = j * tileSize;
+                int py = i * tileSize;
 
-                    Tile myTile = gameMap.getTile(j, i);
-                    Terrain myTerrain = myTile.getTerrain();
+                Tile myTile = gameMap.getTile(j, i);
+                Terrain myTerrain = myTile.getTerrain();
 
-                    g.setColor(colorChoice(myTerrain));
-                    g.fillRect(px, py, tileSize, tileSize);
+                g.setColor(colorChoice(myTerrain));
+                g.fillRect(px, py, tileSize, tileSize);
 
-                    //Gridlines
-                    g.setColor(Color.BLACK);
-                    g.drawRect(px, py, tileSize, tileSize);
-                }
-
+                //Gridlines
+                g.setColor(Color.BLACK);
+                g.drawRect(px, py, tileSize, tileSize);
             }
 
-            //draws the UNITS on top of the map
-            drawUnits(g, gameState.getUnits());
+        }
+
+        //draws the UNITS on top of the map
+        drawUnits(g, gameState.getUnits());
     }
 
     private void drawUnits(Graphics g, List<Unit> units) {
@@ -81,6 +94,44 @@ public class MapPanel extends JPanel {
     }
 
     
+    //Sets up keybinds
+    private void setUpKeys() {
+    InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+
+        //ARROW Keys
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_UP, 0), "moveUp");
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_DOWN, 0), "moveDown");
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, 0), "moveLeft");
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_RIGHT, 0), "moveRight");
+
+        //WASD
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_W, 0), "moveUp");
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_S, 0), "moveDown");
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_A, 0), "moveLeft");
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_D, 0), "moveRight");
+
+        
+        ActionMap actionMap = getActionMap();
+        actionMap.put("moveUp", makeMoveAction(0, -1));
+        actionMap.put("moveDown", makeMoveAction(0, 1));
+        actionMap.put("moveRight", makeMoveAction(1,0));
+        actionMap.put("moveLeft", makeMoveAction(-1,0));
+
+
+    }
+
+
+    private AbstractAction makeMoveAction(int dx, int dy) {
+        return new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                gameState.moveUnit(gameState.getUnits().get(0), dx, dy);
+                repaint();
+
+            }
+        };
+    }
 
     private Color colorChoice(Terrain terrain) {
 
