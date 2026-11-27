@@ -16,11 +16,11 @@ public class App {
 
         //Tile tile = new Tile(Terrain.PLAINS);
         
-        Map myMap = new Map(20, 20, 1);
+        Map myMap = new Map(75, 50, 76);
         System.out.println(myMap.showMap());
 
         SwingUtilities.invokeLater(() -> {
-            MapPanel panel = new MapPanel(myMap, 32);
+            MapPanel panel = new MapPanel(myMap, 16);
 
             JFrame frame = new JFrame("Civilization Game");
             frame.add(panel);
