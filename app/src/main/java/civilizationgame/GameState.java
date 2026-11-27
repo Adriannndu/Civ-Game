@@ -6,6 +6,7 @@ public class GameState {
     
     private ArrayList<Unit> units;
     private GameMap gameMap;
+    private int turnNumber = 1;
 
     public GameState(GameMap gameMap) {
 
@@ -19,13 +20,21 @@ public class GameState {
 
         int newX = oldPos.x() + dx;
         int newY = oldPos.y() + dy;
+        
 
-        if (gameMap.validMove(unit, dx, dy)) {
+
+        if (gameMap.validMove(unit, dx, dy) && unit.getMovePoints() > 0) {
 
             Position newPos = new Position(newX, newY);
 
             unit.setPosition(newPos);
 
+            unit.changeMovePoints(-1);
+
+        }
+
+        else if (unit.getMovePoints() == 0) {
+            System.out.println("Not enough movement left");
         }
 
         else {
@@ -46,5 +55,19 @@ public class GameState {
 
         return gameMap;
 
+    }
+
+    public int getTurnCount() {
+
+        return turnNumber;
+    }
+
+    public void endTurn() {
+        
+        for (Unit unit : units) {
+            unit.resetMovePoints();
+        }
+        
+        turnNumber ++;
     }
 }

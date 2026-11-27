@@ -65,12 +65,17 @@ public class MapPanel extends JPanel {
                 //Gridlines
                 g.setColor(Color.BLACK);
                 g.drawRect(px, py, tileSize, tileSize);
+
+               
+                
             }
 
         }
 
         //draws the UNITS on top of the map
         drawUnits(g, gameState.getUnits());
+
+        g.drawString("Turn Count " + gameState.getTurnCount() + "!", 20, 20);
     }
 
     private void drawUnits(Graphics g, List<Unit> units) {
@@ -110,17 +115,23 @@ public class MapPanel extends JPanel {
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_A, 0), "moveLeft");
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_D, 0), "moveRight");
 
-        
+
+        //TURNS
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "enter");
+
+        //Adds movement
         ActionMap actionMap = getActionMap();
         actionMap.put("moveUp", makeMoveAction(0, -1));
         actionMap.put("moveDown", makeMoveAction(0, 1));
         actionMap.put("moveRight", makeMoveAction(1,0));
         actionMap.put("moveLeft", makeMoveAction(-1,0));
 
+        actionMap.put("enter", makeNextTurn());
+
 
     }
 
-
+    //For movement
     private AbstractAction makeMoveAction(int dx, int dy) {
         return new AbstractAction() {
             @Override
@@ -132,6 +143,22 @@ public class MapPanel extends JPanel {
             }
         };
     }
+
+
+    //For turns
+    private AbstractAction makeNextTurn() {
+
+        return new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+
+                gameState.endTurn();
+                repaint();
+
+            }
+        };
+    }
+
 
     private Color colorChoice(Terrain terrain) {
 
