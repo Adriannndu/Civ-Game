@@ -18,19 +18,25 @@ public class App {
 
         //Tile tile = new Tile(Terrain.PLAINS);
         
-        Map myMap = new Map(75, 50, 76);
-        System.out.println(myMap.showMap());
+        GameMap myMap = new GameMap(75, 50, 76);
+        //System.out.println(myMap.showMap());
 
         Position myPos = new Position(12, 12);
 
         Unit myUnit = new Unit(myPos, UnitType.WARRIER);
 
-        ArrayList<Unit> units = new ArrayList<Unit>();
-        GameState gameState = new GameState(units);
+        Unit unit2 = new Unit(new Position(15, 15), UnitType.SCOUT);
+
+        // ArrayList<Unit> units = new ArrayList<Unit>();
+        GameState gameState = new GameState(myMap);
 
 
-        units.add(myUnit);
-        units.add(new Unit(new Position(26, 15), UnitType.SCOUT));
+        gameState.addUnit(myUnit);
+        gameState.addUnit(unit2);
+
+        System.out.println(myUnit.getPosition());
+        gameState.moveUnit(myUnit, -20, 10);
+        System.out.println(myUnit.getPosition());
 
         SwingUtilities.invokeLater(() -> {
             MapPanel panel = new MapPanel(myMap, 16, gameState);

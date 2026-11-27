@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MapPanel extends JPanel {
-    private final Map gameMap;
+    private final GameMap gameMap;
     private final int tileSize;
     private final int width;
     private final int height;
@@ -19,7 +19,7 @@ public class MapPanel extends JPanel {
 
     final GameState gameState;
 
-    public MapPanel(Map gameMap, int tileSize, GameState gameState) {
+    public MapPanel(GameMap gameMap, int tileSize, GameState gameState) {
         this.gameMap = gameMap;
         this.tileSize = tileSize;
         this.width = gameMap.getWidth();

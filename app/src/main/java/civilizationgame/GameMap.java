@@ -2,7 +2,7 @@ package civilizationgame;
 import java.util.Random;
 
 
-public class Map {
+public class GameMap {
     
     private final int length;
     private final int height; 
@@ -12,7 +12,7 @@ public class Map {
 
 
 
-    public Map(int length, int height, long seed) {
+    public GameMap(int length, int height, long seed) {
 
         this.height = height;
         this.length = length;
@@ -38,6 +38,29 @@ public class Map {
         return str;
 
     }
+
+    public boolean validMove(Unit unit, int dx, int dy) {
+
+        Position currentPos = unit.getPosition();
+
+        int newX = currentPos.x() + dx;
+        int newY = currentPos.y() + dy;
+
+        if (newX < 0 || newX > length-1) {
+
+            return false;
+
+        }
+
+        else if (newY < 0 || newY > height) {
+
+            return false;
+        }
+
+        return true;
+
+    }
+
 
 
     public Tile getTile(int x, int y) {
