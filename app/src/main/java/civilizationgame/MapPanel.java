@@ -69,7 +69,13 @@ public class MapPanel extends JPanel {
             int px = pos.x() * tileSize + margin;
             int py = pos.y() * tileSize + margin;
 
-            g.setColor(Color.RED);
+            if (unit.getType() == UnitType.WARRIER) {
+                g.setColor(Color.RED);
+            }
+            else {
+                g.setColor(Color.PINK);
+            }
+
             g.fillOval(px, py, diameter, diameter);
         }
     }

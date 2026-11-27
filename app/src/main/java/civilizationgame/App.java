@@ -23,13 +23,14 @@ public class App {
 
         Position myPos = new Position(12, 12);
 
-        Unit myUnit = new Unit(myPos);
+        Unit myUnit = new Unit(myPos, UnitType.WARRIER);
 
         ArrayList<Unit> units = new ArrayList<Unit>();
         GameState gameState = new GameState(units);
 
 
         units.add(myUnit);
+        units.add(new Unit(new Position(26, 15), UnitType.SCOUT));
 
         SwingUtilities.invokeLater(() -> {
             MapPanel panel = new MapPanel(myMap, 16, gameState);
