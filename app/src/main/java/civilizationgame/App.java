@@ -3,6 +3,8 @@
  */
 package civilizationgame;
 
+import java.util.ArrayList;
+
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
@@ -19,8 +21,18 @@ public class App {
         Map myMap = new Map(75, 50, 76);
         System.out.println(myMap.showMap());
 
+        Position myPos = new Position(12, 12);
+
+        Unit myUnit = new Unit(myPos);
+
+        ArrayList<Unit> units = new ArrayList<Unit>();
+        GameState gameState = new GameState(units);
+
+
+        units.add(myUnit);
+
         SwingUtilities.invokeLater(() -> {
-            MapPanel panel = new MapPanel(myMap, 16);
+            MapPanel panel = new MapPanel(myMap, 16, gameState);
 
             JFrame frame = new JFrame("Civilization Game");
             frame.add(panel);
