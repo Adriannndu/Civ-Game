@@ -21,6 +21,9 @@ import javax.swing.KeyStroke;
 import java.awt.event.KeyEvent;
 import java.awt.event.ActionEvent;
 
+import java.awt.Font;
+import java.awt.FontMetrics;
+
 public class MapPanel extends JPanel {
     private final GameMap gameMap;
     private final int tileSize;
@@ -76,7 +79,12 @@ public class MapPanel extends JPanel {
         //draws the UNITS on top of the map
         drawUnits(g, gameState.getUnits());
 
+        //Turn Counter
+        g.setColor(Color.BLACK);
         g.drawString("Turn Count " + gameState.getTurnCount() + "!", 20, 20);
+        
+        //Draws the cities
+        drawCity(g);
     }
 
     private void drawUnits(Graphics g, List<Unit> units) {
@@ -94,7 +102,8 @@ public class MapPanel extends JPanel {
             else {
                 g.setColor(Color.PINK);
             }
-
+            
+            //g.setColor(Color.BLACK);
             g.fillOval(px, py, diameter, diameter);
 
             //This one checks to make sure they are the same objects
@@ -109,6 +118,49 @@ public class MapPanel extends JPanel {
         }
     }
 
+
+    //draws a CITY
+    private void drawCity(Graphics g) {
+
+
+        for (City city : gameState.getCityList()) {
+            
+            int px = city.getPosition().x() * tileSize;
+            int py = city.getPosition().y() * tileSize;
+
+            g.setColor(Color.BLUE);
+            g.fillRect(px, py, tileSize, tileSize);
+
+            //Gridlines
+            g.setColor(Color.BLACK);
+            g.drawRect(px, py, tileSize, tileSize);
+
+            //Outlined font
+            drawOutlinedText(g, city.getCityName(), px + tileSize / 2, py + tileSize);
+        }
+
+    }
+
+    //Outline text
+    private void drawOutlinedText(Graphics g, String text, int cx, int cy) {
+        g.setFont(new Font("Serif", Font.PLAIN, 13));
+        FontMetrics fm = g.getFontMetrics();
+
+        int x = cx - fm.stringWidth(text) / 2;
+        int y = cy + (fm.getAscent() - fm.getDescent()) / 2;
+
+        g.setColor(Color.BLACK);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx != 0 || dy != 0) {
+                    g.drawString(text, x + dx, y + dy);
+                }
+            }
+        }
+
+        g.setColor(Color.WHITE);
+        g.drawString(text, x, y);
+    }
     
     //Sets up keybinds
     private void setUpKeys() {

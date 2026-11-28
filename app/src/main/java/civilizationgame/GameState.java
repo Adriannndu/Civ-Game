@@ -2,9 +2,13 @@ package civilizationgame;
 
 import java.util.ArrayList;
 
+import javax.management.openmbean.ArrayType;
+
 public class GameState {
     
     private ArrayList<Unit> units;
+    private ArrayList<City> cities;
+
     private GameMap gameMap;
     private int turnNumber = 1;
     private int selectedUnitIndex = 1;
@@ -13,7 +17,14 @@ public class GameState {
 
         this.gameMap = gameMap;
         this.units = new ArrayList<>();
+        this.cities = new ArrayList<>();
     }
+
+
+    public void addCity(City city) {
+        cities.add(city);
+    }
+
 
     public void moveUnit(Unit unit, int dx, int dy) {
 
@@ -42,6 +53,7 @@ public class GameState {
             System.out.println("Invalid Move");
         }
     }
+
 
     public void addUnit(Unit unit) {
 
@@ -80,6 +92,7 @@ public class GameState {
         }
     }
 
+
     public void selectNextUnit() {
         if (units.size() > 0) {
 
@@ -88,5 +101,9 @@ public class GameState {
         else{
             return;
         }
+    }
+
+    public ArrayList<City> getCityList() {
+        return cities;
     }
 }

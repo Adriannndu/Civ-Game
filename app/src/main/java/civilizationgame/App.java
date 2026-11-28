@@ -34,6 +34,9 @@ public class App {
         gameState.addUnit(myUnit);
         gameState.addUnit(unit2);
 
+        City myCity = new City("Rome", 1, new Position(13, 13));
+        gameState.addCity(myCity);
+
         SwingUtilities.invokeLater(() -> {
             MapPanel panel = new MapPanel(myMap, 16, gameState);
 
