@@ -269,6 +269,12 @@ public class MapPanel extends JPanel {
 
                 return Color.GREEN;
 
+            case WATER:
+                return Color.BLUE;
+
+            case MOUNTAIN:
+                return Color.GRAY;
+
             default:
                 return Color.BLACK;
 

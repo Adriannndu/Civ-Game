@@ -14,9 +14,15 @@ public class App {
     public static void main(String[] args) {
 
         
-        GameMap myMap = new GameMap(75, 50, 76);
+        int width = 75;
+        int height = 50;
+        
+        
+        MapGenerator mapGen = new MapGenerator(width, height, 5, 76);
 
-        MapGenerator mapGen = new MapGenerator(myMap, 8);
+        GameMap myMap = new GameMap(width, height, mapGen);
+
+
         mapGen.showHeightMap();
 
 

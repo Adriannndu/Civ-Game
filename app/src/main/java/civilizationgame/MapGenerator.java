@@ -3,25 +3,27 @@ import java.util.Random;
 
 public class MapGenerator {
 
-    private GameMap gameMap;
+
     private Random rng;
     private final int mapWidth;
     private final int mapHeight;
     private final int gridWidth;
     private final int gridHeight;
     private final int scale;
+    private final long seed;
 
     private double[][] noiseGrid;   // raw random values (coarse)
     private double[][] heightMap;   // smoothed values (one per tile)
 
-    public MapGenerator(GameMap gameMap, int scale) {
+    public MapGenerator(int mapWidth, int mapHeight, int scale, long seed) {
 
-        this.gameMap = gameMap;
+
         this.scale = scale;
-        this.rng = gameMap.getRng();
+        this.seed = seed;
+        this.rng = generateSeed(seed);
 
-        this.mapWidth = gameMap.getWidth();
-        this.mapHeight = gameMap.getHeight();
+        this.mapWidth = mapWidth;
+        this.mapHeight = mapHeight;
 
         //the noise grid is coarser than the map: one grid point for every "scale" tiles
         this.gridWidth = (int) Math.ceil(mapWidth / (double) scale) + 2;
@@ -44,6 +46,14 @@ public class MapGenerator {
         }
 
         return grid;
+    }
+
+    private Random generateSeed(long seed) {
+
+        Random rng = new Random(seed);
+
+        return rng;
+
     }
 
     public double[][] smoothMap(double[][] grid) {
@@ -112,5 +122,14 @@ public class MapGenerator {
 
         System.out.println(str);
     }
+
+    public long getSeed() {
+        return seed;
+    }
+
+    public Random returnRng() {
+        return rng;
+    }
+
 
 }
