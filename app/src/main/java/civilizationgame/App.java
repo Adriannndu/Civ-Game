@@ -33,6 +33,8 @@ public class App {
 
         gameState.addUnit(myUnit);
         gameState.addUnit(unit2);
+        gameState.addUnit(new Unit(new Position(30, 30), UnitType.SETTLER));
+
 
         City myCity = new City("Rome", 1, new Position(13, 13));
         gameState.addCity(myCity);

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 import javax.management.openmbean.ArrayType;
 
+import java.util.Scanner;
+
 public class GameState {
     
     private ArrayList<Unit> units;
@@ -54,6 +56,25 @@ public class GameState {
         }
     }
 
+    public void foundCity(Unit unit) {
+
+        if (unit.getType() != UnitType.SETTLER ) {
+            return;
+        }
+
+        //Founds a city
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("ENTER A CITY NAME");
+        String cityName = input.nextLine();
+        input.close();
+
+        System.out.println("FOUNDING!");
+        cities.add(new City(cityName, 1, unit.getPosition()));
+
+        units.remove(unit);
+        selectNextUnit();
+    }
 
     public void addUnit(Unit unit) {
 

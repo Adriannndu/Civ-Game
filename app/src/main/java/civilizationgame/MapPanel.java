@@ -185,6 +185,9 @@ public class MapPanel extends JPanel {
         //NEXT UNIT
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_N, 0), "nextUnit");
 
+        //FOUND CITY
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_F, 0), "foundCity");
+
 
         //Adds movement
         ActionMap actionMap = getActionMap();
@@ -196,6 +199,8 @@ public class MapPanel extends JPanel {
         actionMap.put("enter", makeNextTurn());
 
         actionMap.put("nextUnit", makeCycleUnit());
+
+        actionMap.put("foundCity", makeFoundCity());
 
     }
 
@@ -243,6 +248,17 @@ public class MapPanel extends JPanel {
         };
     }
 
+    private AbstractAction makeFoundCity() {
+
+        return new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+
+                if (gameState.getSelectedUnit().getType() == UnitType.SETTLER) gameState.foundCity(gameState.getSelectedUnit());
+
+            }
+        };
+    }
 
     private Color colorChoice(Terrain terrain) {
 

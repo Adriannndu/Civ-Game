@@ -4,5 +4,5 @@ public enum UnitType {
     WARRIER,
     SCOUT,
     BUILDER,
-    SETTLER
+    SETTLER,
 }
