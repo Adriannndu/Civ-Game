@@ -1,9 +1,6 @@
 package civilizationgame;
 
 import java.util.ArrayList;
-
-import javax.management.openmbean.ArrayType;
-
 import java.util.Scanner;
 
 public class GameState {
@@ -74,6 +71,7 @@ public class GameState {
 
         units.remove(unit);
         selectNextUnit();
+       
     }
 
     public void addUnit(Unit unit) {

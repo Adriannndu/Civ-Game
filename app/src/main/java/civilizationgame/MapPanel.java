@@ -1,28 +1,20 @@
 package civilizationgame;
 
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.util.List;
+
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
-
-import java.awt.Dimension;
-
-import java.awt.Graphics;
-import java.awt.Color;
-
-import java.util.ArrayList;
-import java.util.List;
-
-
-import javax.swing.AbstractAction;
-import javax.swing.ActionMap;
-import javax.swing.JComponent;
-import javax.swing.KeyStroke;
-import java.awt.event.KeyEvent;
-import java.awt.event.ActionEvent;
-
-import java.awt.Font;
-import java.awt.FontMetrics;
 
 public class MapPanel extends JPanel {
     private final GameMap gameMap;
@@ -80,11 +72,13 @@ public class MapPanel extends JPanel {
         drawUnits(g, gameState.getUnits());
 
         //Turn Counter
-        g.setColor(Color.BLACK);
-        g.drawString("Turn Count " + gameState.getTurnCount() + "!", 20, 20);
+        // g.setColor(Color.BLACK);
+        // g.drawString("Turn Count " + gameState.getTurnCount() + "!", 20, 20);
         
         //Draws the cities
         drawCity(g);
+
+        drawOutlinedText(g, "Turn Count: " + gameState.getTurnCount(), 40, 20);
     }
 
     private void drawUnits(Graphics g, List<Unit> units) {

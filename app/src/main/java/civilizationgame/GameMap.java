@@ -151,7 +151,9 @@ public class GameMap {
         return height;
     }
 
-    
+    public Random getRng() {
+        return rng;
+    }
 
 
 }
