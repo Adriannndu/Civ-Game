@@ -122,7 +122,7 @@ public class MapPanel extends JPanel {
             int px = city.getPosition().x() * tileSize;
             int py = city.getPosition().y() * tileSize;
 
-            g.setColor(Color.BLUE);
+            g.setColor(Color.RED);
             g.fillRect(px, py, tileSize, tileSize);
 
             //Gridlines
@@ -254,6 +254,9 @@ public class MapPanel extends JPanel {
         };
     }
 
+
+    //What color to paint the tiles
+
     private Color colorChoice(Terrain terrain) {
 
         switch (terrain) {
@@ -263,17 +266,23 @@ public class MapPanel extends JPanel {
 
             
             case DESERT:
-                return Color.YELLOW;
+                return new Color(215, 236, 177);
 
-            case PLAINS:
+            case GRASS:
 
-                return Color.GREEN;
+                return new Color(140, 223, 73);
 
             case WATER:
                 return Color.BLUE;
 
             case MOUNTAIN:
                 return Color.GRAY;
+
+            case WETLANDS:
+                return new Color(94, 201, 123);
+
+            case SAVANNAH:
+                return new Color(191, 233, 73);
 
             default:
                 return Color.BLACK;

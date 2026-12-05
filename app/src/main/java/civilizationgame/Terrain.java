@@ -2,11 +2,13 @@ package civilizationgame;
 
 
 public enum Terrain {
-    PLAINS, 
+    GRASS, 
     TUNDRA, 
     DESERT,
     WATER,
     MOUNTAIN,
+    WETLANDS,
+    SAVANNAH,
 }
 
 

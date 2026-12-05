@@ -83,6 +83,8 @@ public class GameMap {
         int yMid = (int) height / 2;
 
         double[][] heightMap = mapGenerator.getHeightMap();
+        double[][] featureMap = mapGenerator.getFeatureMap();
+        double[][] tempMap = mapGenerator.getTempMap();
 
         Tile[][] gameMap = new Tile[height][length];
 
@@ -95,18 +97,68 @@ public class GameMap {
             //makes rows
             for (int i = 0; i < length; i ++) {
 
-                double currentVal = heightMap[j][i];
-
-                if (currentVal >= 0 && currentVal <= 0.5) {
+                double heightVal = heightMap[j][i];
+                //sets the default terrain types
+                if (heightVal >= 0 && heightVal <= 0.5) {
                     gameMap[j][i] = new Tile(Terrain.WATER);
                 }
 
-                else if (currentVal > 0.5 && currentVal < 0.9) {
-                    gameMap[j][i] = new Tile(Terrain.PLAINS);
+                else if (heightVal > 0.5 && heightVal < 0.9) {
+                    gameMap[j][i] = new Tile(Terrain.GRASS);
                 }
 
                 else {
                     gameMap[j][i] = new Tile(Terrain.MOUNTAIN);
+                }
+
+                //This modifies the tiles that are grass for now
+                if (gameMap[j][i].getTerrain() != Terrain.WATER) {
+
+                    //This makes it water, so now we can start adding attributes
+
+                    
+
+                    if (heightVal <=0.55) {
+                        gameMap[j][i].changeFeature(Feature.PLAINS);
+                    }
+                    else{
+                        gameMap[j][i].changeFeature(Feature.HILLS);
+                    }
+
+                    //Adds temperature
+
+                    double currentTemp = tempMap[j][i];
+
+                    if (currentTemp < 0.3) {
+                        gameMap[j][i].changeTerrain(Terrain.TUNDRA);
+                    }
+                    else if (currentTemp < 0.4) {
+                        gameMap[j][i].changeTerrain(Terrain.SAVANNAH);
+                    }
+                    else if (currentTemp > 0.8) {
+                        gameMap[j][i].changeTerrain(Terrain.DESERT);
+                    }
+
+                    //adds vegitation
+                    double currentFeature = featureMap[j][i];
+                    if (gameMap[j][i].getTerrain() != Terrain.TUNDRA) {
+
+                        if (currentFeature > 4 || currentFeature < 0.5) {
+                            gameMap[j][i].changeAttribute(Feature.FOREST);
+                        }
+
+                        else if (currentFeature < 0.75) {
+                            gameMap[j][i].changeAttribute(Feature.RAINFOREST);
+                        }
+
+                        else if (currentFeature < 0.9) {
+                            gameMap[j][i].changeAttribute(Feature.SHRUBLAND);
+                        }
+                        else {
+                            gameMap[j][i].changeAttribute(Feature.MARSH);
+                        }
+                    }
+
                 }
 
             

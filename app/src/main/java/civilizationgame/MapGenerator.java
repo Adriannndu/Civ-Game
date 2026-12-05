@@ -15,6 +15,17 @@ public class MapGenerator {
     private double[][] noiseGrid;   // raw random values (coarse)
     private double[][] heightMap;   // smoothed values (one per tile)
 
+
+    //for terrain features like hills, plains, wetlans adn etc ig
+    private double[][] featureGrid;
+    private double[][] featureMap;
+
+    //temperature
+    private double[][] tempGrid;
+    private double[][] tempMap;
+
+
+
     public MapGenerator(int mapWidth, int mapHeight, int scale, long seed) {
 
 
@@ -29,11 +40,21 @@ public class MapGenerator {
         this.gridWidth = (int) Math.ceil(mapWidth / (double) scale) + 2;
         this.gridHeight = (int) Math.ceil(mapHeight / (double) scale) + 2;
 
+
+        //noise, so for tiles types of land, sea, mountain, desert etc.
         this.noiseGrid = generateNoiseGrid();
         this.heightMap = smoothMap(noiseGrid);
+
+        //features, like hills and plains
+        this.featureGrid = generateNoiseGrid();
+        this.featureMap = smoothMap(featureGrid);
+
+        this.tempGrid = generateNoiseGrid();
+        this.tempMap = smoothMap(tempGrid);
     }
 
     public double[][] generateNoiseGrid() {
+
         double[][] grid = new double[gridHeight][gridWidth];
 
         for (int i = 0; i < gridHeight; i ++) {
@@ -105,6 +126,14 @@ public class MapGenerator {
 
     public double[][] getHeightMap() {
         return heightMap;
+    }
+
+    public double[][] getFeatureMap() {
+        return featureMap;
+    }
+
+    public double[][] getTempMap(){
+        return tempMap;
     }
 
     public void showHeightMap() {
