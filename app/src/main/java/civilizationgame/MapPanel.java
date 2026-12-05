@@ -266,11 +266,12 @@ public class MapPanel extends JPanel {
 
             
             case DESERT:
-                return new Color(215, 236, 177);
+                //return new Color(215, 236, 177);
+                return Color.YELLOW;
 
             case GRASS:
 
-                return new Color(140, 223, 73);
+                return new Color(232, 234, 134);
 
             case WATER:
                 return Color.BLUE;

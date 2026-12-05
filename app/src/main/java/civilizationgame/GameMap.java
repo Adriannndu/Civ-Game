@@ -114,7 +114,6 @@ public class GameMap {
                 //This modifies the tiles that are grass for now
                 if (gameMap[j][i].getTerrain() != Terrain.WATER) {
 
-                    //This makes it water, so now we can start adding attributes
 
                     
 
@@ -129,10 +128,7 @@ public class GameMap {
 
                     double currentTemp = tempMap[j][i];
 
-                    if (currentTemp < 0.3) {
-                        gameMap[j][i].changeTerrain(Terrain.TUNDRA);
-                    }
-                    else if (currentTemp < 0.4) {
+                    if (currentTemp > 0.7 || currentTemp < 0.8) {
                         gameMap[j][i].changeTerrain(Terrain.SAVANNAH);
                     }
                     else if (currentTemp > 0.8) {
@@ -157,6 +153,13 @@ public class GameMap {
                         else {
                             gameMap[j][i].changeAttribute(Feature.MARSH);
                         }
+                    }
+
+                    int band = height / 6;
+
+
+                    if (j < band || j >= height - band){
+                        gameMap[j][i].changeTerrain(Terrain.TUNDRA);
                     }
 
                 }
